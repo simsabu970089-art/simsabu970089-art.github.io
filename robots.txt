@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://simsabu970089-art.github.io/resell-calc/sitemap.xml
