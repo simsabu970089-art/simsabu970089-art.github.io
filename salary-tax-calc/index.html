@@ -211,6 +211,7 @@
     transform:rotate(-45deg);
   }
   .hint{margin:8px 0 0;font-size:11px;color:var(--ink-3);line-height:1.5}
+  .hint:empty{display:none}
   .hidden{display:none !important}
   .presets{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
   .presets button{
@@ -1287,7 +1288,7 @@ if (typeof module !== "undefined" && module.exports){
     } else {
       v.className = "verdict";
       label.textContent = "환급·추납 없음";
-      note.textContent = "결정세액과 기납부세액이 같습니다";
+      note.textContent = "결정세액과 기납부세액이 같습니다 · 기납부에 실제로 뗀 소득세를 넣으면 차이가 보입니다";
       amt.textContent = "0원";
     }
     $("yeStamp").textContent = r.diffTotal < 0 ? "환급" : (r.diffTotal > 0 ? "추납" : "정산");
