@@ -11,6 +11,17 @@
 </style>
 </head>
 <body>
-<div class="stage"><iframe src="/salary-tax-calc/" title="모바일 미리보기"></iframe></div>
+<div class="stage"><iframe id="f" src="/salary-tax-calc/" scrolling="no" title="모바일 미리보기"></iframe></div>
+<script>
+  var f = document.getElementById("f");
+  var y = parseInt((location.search.match(/y=(\d+)/) || [])[1] || "0", 10);
+  var tab = location.search.indexOf("yearend") > -1 ? "yearend" : null;
+  f.addEventListener("load", function(){
+    try {
+      if (tab === "yearend") { f.contentDocument.querySelector('.tab[data-tab="yearend"]').click(); }
+      f.contentWindow.scrollTo(0, y);
+    } catch (e) {}
+  });
+</script>
 </body>
 </html>
