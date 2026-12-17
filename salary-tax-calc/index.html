@@ -1375,13 +1375,12 @@ if (typeof module !== "undefined" && module.exports){
         b: "더 써도 소득공제는 늘지 않습니다. 남은 돈은 연금저축·IRP나 월세·의료비 공제 쪽이 효율적입니다."
       });
     } else if (r.card.spend - r.card.threshold > 0 && S.y.cardCredit > 0){
-      var over = r.card.over;
-      var move = Math.min(S.y.cardCredit, Math.max(0, over));
-      var gain = Math.floor(Math.min(move, 1500000) * 0.15 * marginal * 1.1);
+      var move = 1000000;
+      var gain = Math.floor(move * 0.15 * marginal * 1.1);
       if (gain > 0){
         tips.push({
-          t: "신용카드 일부를 체크카드로 바꾸면 약 " + won(gain) + "원 더 돌려받습니다",
-          b: "기준금액 초과분에 신용카드는 15%, 체크카드·현금영수증은 30%가 공제됩니다. 신용카드 사용액 중 100만 원만 체크카드로 옮겨도 소득공제가 15만 원 늘어납니다."
+          t: "신용카드 100만 원을 체크카드로 옮기면 약 " + won(gain) + "원 더 돌려받습니다",
+          b: "기준금액 초과분에 신용카드는 15%, 체크카드·현금영수증은 30%가 공제됩니다. 같은 100만 원을 써도 체크카드가 소득공제를 15만 원 더 만들어 줍니다."
         });
       }
     }
@@ -1414,7 +1413,7 @@ if (typeof module !== "undefined" && module.exports){
     if (r.lifeInsEligible < 1000000){
       var lifeLeft = 1000000 - r.lifeInsEligible;
       tips.push({
-        t: "보장성 보험료 " + won(lifeLeft) + "원이 공제 한도로 남아 있습니다",
+        t: "보장성 보험료 공제 한도가 " + won(lifeLeft) + "원 남아 있습니다",
         b: "본인·부양가족 명의의 보장성 보험료는 연 100만 원까지 12% 세액공제됩니다. 지금 채우면 " + won(Math.floor(lifeLeft * 0.12 * 1.1)) + "원 추가 절세입니다. 저축성·만기환급형은 대상이 아닙니다."
       });
     }
